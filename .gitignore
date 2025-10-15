@@ -1,0 +1,14 @@
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+build/
+build-cache/
+build-cache.lock
+*.hprof
+/local-maven/com/baidu/duer/dcs
+repo-ln

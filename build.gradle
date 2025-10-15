@@ -1,0 +1,39 @@
+apply plugin: 'maven-publish'
+/**
+ * 因新版gradle在打release包时无法在直接依赖lib下aar 顾用本地maven形式依赖
+ * 本脚本为生成maven对应文件
+ *
+ * 用法:
+ * 2. 修改artifact("{{path}}")中{{path}}为绝对路径文件路径
+ * 3. 修改 groupId artifactId version
+ * 4. 执行上传命令./gradlew publish   上传目标是根目录下local-maven
+ * 5. 进行依赖 -> 格式 implementation "groupId:artifactId:version"
+ *    如: implementation "com.baidu.duer:xxxx:1.0.0"
+ *
+ * 多个文件同时上传 请添加uploadX 详见下方注释
+ * */
+
+publishing {
+    publications {
+        upload1(MavenPublication) {
+            artifact("xxxxx")
+            groupId 'com.xxx.xxx.xxx'
+            artifactId "xxx"
+            version 'xxxx'
+        }
+        // upload2(MavenPublication) {
+        //     //要上传文件的绝对路径
+        //     artifact("xxxxxxx-osx.jar"){
+        //         classifier "osx"
+        //     }
+        //     groupId 'com.xxx.xxx.xxxx'
+        //     artifactId "xxxx"
+        //     version 'xxxxx'
+        // }
+    }
+    repositories {
+        maven {
+            url = file("${rootProject.rootDir}/local-maven")
+        }
+    }
+}
